@@ -58,10 +58,10 @@ Base case is a live-fire training environment. Values marked ASSUMED are placeho
 
 | Symbol | Value | Unit | Source |
 |---|---|---|---|
-| q_bar | 2400 | W/m² | Willi, Horn, Madrzykowski, Fire Technology 52, 1667 (2016): average heat flux 2.4 kW/m² for one live-fire training exercise |
-| sigma | 1400 | W/m² | Same source and exercise: standard deviation 1.4 kW/m² |
-| tau_eta | sweep 1 to 3600, base 30 | s | ASSUMED. No source found for the correlation time, which is why it is swept |
-| T_g | 150 | °C | Willi et al. (2016): severe training conditions about 150 to 200 °C |
+| q_bar | 2400 | W/m² | Willi, Horn, Madrzykowski, Fire Technology 52, 1667 (2016), Table 4 (p. 1681): Exercise 1 average heat flux 2.4 kW/m² |
+| sigma | 1400 | W/m² | Same table and exercise: standard deviation 1.4 kW/m² (pooled over 4 repeats; not defined in the paper) |
+| tau_eta | sweep 1 to 3600, base 30 | s | ASSUMED. No measured correlation time, which is why it is swept. Order of magnitude: Willi et al. (2016) p. 1683 report Class III episodes of 3 to 65 s and a longest continuous ≥ Class III exposure of 2 min 55 s |
+| T_g | 150 | °C | Willi et al. (2016), Sec. 4.1 (p. 1680): severe exposures 150 to 200 °C |
 | T_crit | 52 | °C | Bandhauer, Garimella, Fuller, J. Electrochem. Soc. 158, R1 (2011), Table I: FreedomCAR operating range −30 to 52 °C (a DOE design goal for HEV packs, their ref. [5]). Survival range in the same table: −46 to 66 °C |
 | T_s(0), T_e(0) | 25 | °C | ASSUMED room-temperature start |
 | eta(0) | drawn from N(0, sigma²) | W/m² | Stationary start for the OU process |

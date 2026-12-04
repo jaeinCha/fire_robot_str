@@ -58,18 +58,25 @@ def shell_heat_capacity(dims=BOX_DIMS.value, wall=WALL_THICKNESS.value,
 # ---------------------------------------------------------------------------
 BASE: dict[str, Param] = {
     "q_bar": Param(2400.0, "W/m^2",
-                   "willi2016: mean incident heat flux 2.4 kW/m^2 for one live-fire "
-                   "training exercise (value supplied by J. Cha; VERIFY table/page, "
-                   "full text was not reachable for automated check)"),
+                   "willi2016 Table 4 (p. 1681), Exercise 1: 2.4 +- 1.4 kW/m^2, max "
+                   "11.1 kW/m^2; the second most severe exercise by average flux (Exercise 2: "
+                   "2.5 +- 1.7). Exercise 1 = 4 repeats of ~11 min (Table 3, p. 1678)"),
     "sigma": Param(1400.0, "W/m^2",
-                   "willi2016: std 1.4 kW/m^2, same exercise as q_bar (VERIFY table/page)"),
+                   "willi2016 Table 4 (p. 1681), Exercise 1: std 1.4 kW/m^2. The paper "
+                   "does not define it; most likely the spread of all samples pooled over "
+                   "the 4 repeats, so it mixes fluctuation in time with run-to-run variation"),
     "tau_eta": Param(30.0, "s",
-                     "ASSUMED: no measured correlation time of incident heat flux found; "
-                     "swept 1-3600 s. Fast end motivated by pool-fire puffing at ~1 Hz "
-                     "(cetegen1993)", assumed=True),
+                     "ASSUMED: no measured correlation time of incident heat flux. Order of "
+                     "magnitude from willi2016 p. 1683: Class III episodes in Exercise 2 lasted "
+                     "3-65 s, longest continuous >= Class III exposure in any exercise 2 min "
+                     "55 s (exposures last 9-15 min, Table 3). Fig. 9 data are 5 s moving "
+                     "averages. Swept 1-3600 s; fast end motivated by pool-fire puffing at "
+                     "~1 Hz (cetegen1993); values above ~15 min exceed the exercise length",
+                     assumed=True),
     "T_g": Param(c2k(150.0), "K",
-                 "willi2016 abstract: severe training environments 150-225 C. "
-                 "VERIFY page"),
+                 "willi2016: severe exposures had ambient temperatures generally between "
+                 "150 and 200 C (abstract p. 1667; Sec. 4.1 p. 1680; conclusions p. 1693); "
+                 "lower bound used"),
     "T_crit": Param(c2k(52.0), "K",
                     "bandhauer2011 Table I: FreedomCAR operation temperature range "
                     "-30 to 52 C (their ref. [5] = freedomcar2003). A DOE design goal for "
