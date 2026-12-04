@@ -10,4 +10,4 @@ tau=  1000s  mean=12.84  std=2.36  p05=9.99  P(early)=0.499  neg=0.0434
 tau=  3600s  mean=12.94  std=2.63  p05=9.92  P(early)=0.499  neg=0.0430
 P(t_f <= t_f_det) over sigma>0 grid: min 0.475, max 0.518, mean 0.499  (continuous-time bound >= 1/2; discrete detection and MC noise give +-0.02)
 neg-flux fraction over grid: max 0.1209
-done in 184 s
+done in 186 s
