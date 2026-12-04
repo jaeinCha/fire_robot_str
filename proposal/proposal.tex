@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb}
+
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{lmodern}
+
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\setlength{\parskip}{2pt}
+\setlist{nosep,leftmargin=1.5em}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Stochastic Thermal Response of a Robot in a Fire Environment}\\[4pt]
+NERS 590 Term Project Proposal\\[2pt]
+Jaein Cha, M.S. Robotics, University of Michigan \quad October 2026
+\end{center}
+
+\section{Background}
+
+It is not a common practice yet, but some ground robots have been sent into fires to search, map, and carry sensors where it is too dangerous for people.
+A common way these robots fail is by overheating.
+Their batteries and electronics have safe temperature limits, and fire heat soaks through the robot body until a component passes its limit.
+Knowing how long a robot can stay inside a fire is therefore a basic planning question for operators.
+
+Today this question is usually answered with deterministic heat models or tests under a fixed heat load.
+These give one temperature curve and one ``time to failure.''
+Real fire heat is not steady.
+Flames flicker, smoke moves between the fire and the robot, and the robot's distance to the fire changes as it drives.
+A single curve hides the chance that the robot fails much earlier than predicted.
+
+\section{Problem Statement}
+
+This project models the heat input from a fire as a random process and asks how that randomness changes the robot's time to failure.
+The specific questions are listed below.
+\begin{enumerate}
+  \item How does the probability distribution of the electronics temperature change over a mission?
+  \item What is the distribution of the first time the electronics reach their safe limit (the first-passage time)?
+  \item How do the strength and the correlation time of the heat noise change the failure risk?
+  \item How far is the stochastic answer from the deterministic prediction?
+\end{enumerate}
+
+\section{Proposed Approach}
+
+\subsection{Stochastic model}
+The robot is treated as a two-node thermal network.
+The outer shell (temperature $T_s$) absorbs heat from the fire and passes it through a thermal resistance $R$ to the internal electronics (temperature $T_e$).
+The heat flux from the fire is a mean value $\bar q$ plus a random part $\eta(t)$.
+\begin{align}
+C_s\,dT_s &= \Big[ A_s(\bar q + \eta) - \tfrac{T_s - T_e}{R} - hA_s(T_s - T_g) \Big]\,dt, \label{eq:shell}\\
+C_e\,dT_e &= \Big[ \tfrac{T_s - T_e}{R} + P_{\mathrm{int}} \Big]\,dt, \label{eq:elec}\\
+d\eta &= -\frac{\eta}{\tau_\eta}\,dt + \sigma\sqrt{\frac{2}{\tau_\eta}}\,dW_t. \label{eq:ou}
+\end{align}
+Here $C_s$ and $C_e$ are heat capacities, $A_s$ is the exposed area, $h$ is a convection coefficient, $T_g$ is the hot gas temperature, $P_{\mathrm{int}}$ is internal power, and $W_t$ is a standard Wiener process.
+Eq.~(\ref{eq:ou}) is an Ornstein--Uhlenbeck (OU) process~\cite{uhlenbeck1930} with stationary standard deviation $\sigma$ and correlation time $\tau_\eta$.
+The OU process is chosen over white noise because fire changes have a memory: smoke or a flare-up lasts for some seconds rather than switching instantly.
+Parameter values will be chosen for a simple box-shaped robot body and documented with sources in the final paper.
+
+Writing the state as $X = (T_s, T_e, \eta)^\top$, the system is a linear It\^o SDE with additive noise,
+\begin{equation}
+dX = (MX + b)\,dt + G\,dW_t ,
+\end{equation}
+where $M$ and $b$ collect the coefficients above and $G$ is nonzero only in the $\eta$ row.
+
+\subsection{Analysis plan}
+\begin{enumerate}
+  \item \textbf{Monte Carlo simulation.} Simulate many sample paths with the Euler--Maruyama method~\cite{kloeden1992} and check convergence as the time step shrinks.
+  \item \textbf{Probability density.} The density $p(x,t)$ of $X$ obeys the Fokker--Planck equation~\cite{risken1989,gardiner2009}
+  \begin{equation}
+  \partial_t p = -\nabla\!\cdot\!\big[(Mx+b)\,p\big] + \tfrac12 \nabla\!\cdot\!\big(GG^\top \nabla p\big).
+  \end{equation}
+  Because the model is linear with additive noise, its solution is Gaussian with mean $m(t)$ and covariance $\Sigma(t)$ given by
+  $\dot m = Mm + b$ and $\dot\Sigma = M\Sigma + \Sigma M^\top + GG^\top$.
+  This exact answer will be compared against the Monte Carlo histograms.
+  \item \textbf{First-passage time.} Define the failure time $t_f = \inf\{t : T_e(t) \ge T_{\mathrm{crit}}\}$~\cite{redner2001}.
+  From the simulated paths, estimate the survival curve $S(t) = P(t_f > t)$ and the mean and spread of $t_f$, and compare them with the deterministic crossing time ($\sigma = 0$).
+  \item \textbf{Sensitivity.} Sweep $\sigma$ and $\tau_\eta$ to see which features of the noise drive early failure.
+\end{enumerate}
+If time allows, a radiation term proportional to $T_s^4$ will be added.
+This makes the model nonlinear, so the Gaussian solution no longer holds, and the change in failure risk can be measured.
+
+\section{Expected Results}
+
+I expect the heat noise to create a real probability of failure before the deterministic crossing time.
+I also expect the size of this effect to depend on how $\tau_\eta$ compares to the robot's thermal time constant.
+The robot's thermal mass should smooth out fast flicker, while slow changes such as drifting smoke should pass through and widen the spread of failure times.
+Success will be checked in two ways.
+The Monte Carlo moments should match the exact Gaussian solution, and the results should reduce to the deterministic model as $\sigma \to 0$.
+The final outputs will be (1) plots of the temperature distribution over time, (2) survival curves $S(t)$ for several noise settings, (3) a map of failure risk over $\sigma$ and $\tau_\eta$, and (4) Python code on GitHub.
+
+\section{Significance}
+
+A deterministic estimate tells an operator when the robot will fail on average.
+A survival curve tells them how likely it is to fail by a given time, which is what they need to decide when to pull the robot back.
+This turns a single safety margin into a risk level that can be chosen on purpose.
+The model is also small and fast enough to run onboard, so it could later feed a planner that trades mission progress against overheating risk.
+This project is a first step toward my broader research goal of safe planning and control for disaster response robots under uncertainty.
+
+\section{Timeline}
+
+\begin{enumerate}[label=(\arabic*)]
+  \item Late October: deterministic thermal model, parameter search, and noise model setup.
+  \item Early November: SDE simulation and convergence check.
+  \item Mid November: Gaussian solution, first-passage analysis, and sensitivity sweep.
+  \item Late November: comparison with the deterministic model and optional radiation extension.
+  \item December: term paper (due December 11) and final presentation.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\small
+\bibitem{uhlenbeck1930} G.~E. Uhlenbeck and L.~S. Ornstein, \textit{On the Theory of the Brownian Motion}, Phys.\ Rev.\ \textbf{36}, 823 (1930).
+\bibitem{kloeden1992} P.~E. Kloeden and E.~Platen, \textit{Numerical Solution of Stochastic Differential Equations} (Springer, 1992).
+\bibitem{risken1989} H.~Risken, \textit{The Fokker--Planck Equation}, 2nd ed.\ (Springer, 1989).
+\bibitem{gardiner2009} C.~W. Gardiner, \textit{Stochastic Methods}, 4th ed.\ (Springer, 2009).
+\bibitem{redner2001} S.~Redner, \textit{A Guide to First-Passage Processes} (Cambridge University Press, 2001).
+\end{thebibliography}
+
+\end{document}

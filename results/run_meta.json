@@ -1,0 +1,137 @@
+{
+  "config": {
+    "dt": 0.1,
+    "n_paths": 10000,
+    "n_paths_sweep": 4000,
+    "seed": 590,
+    "n_sample_paths": 8,
+    "sample_every": 50,
+    "snapshot_min": [
+      5.0,
+      15.0,
+      25.0
+    ],
+    "tau_sweep": [
+      1.0,
+      10.0,
+      30.0,
+      100.0,
+      300.0,
+      1000.0,
+      3600.0
+    ],
+    "sigma_grid": [
+      0.0,
+      250.0,
+      500.0,
+      750.0,
+      1000.0,
+      1250.0,
+      1500.0,
+      1750.0,
+      2000.0
+    ],
+    "tau_grid": [
+      1.0,
+      2.4839607111043738,
+      6.170060814310147,
+      15.326188647871062,
+      38.06965045228559,
+      94.56351600895428,
+      234.89205847013181,
+      583.4626445902392,
+      1449.2982855592086,
+      3600.0
+    ],
+    "calib_window_min": [
+      5.0,
+      30.0
+    ],
+    "early_frac": 0.8
+  },
+  "params": {
+    "q_bar": {
+      "value": 2400.0,
+      "unit": "W/m^2",
+      "source": "willi2016: mean incident heat flux 2.4 kW/m^2 for one live-fire training exercise (value supplied by J. Cha; VERIFY table/page, full text was not reachable for automated check)",
+      "assumed": false
+    },
+    "sigma": {
+      "value": 1400.0,
+      "unit": "W/m^2",
+      "source": "willi2016: std 1.4 kW/m^2, same exercise as q_bar (VERIFY table/page)",
+      "assumed": false
+    },
+    "tau_eta": {
+      "value": 30.0,
+      "unit": "s",
+      "source": "ASSUMED: no measured correlation time of incident heat flux found; swept 1-3600 s. Fast end motivated by pool-fire puffing at ~1 Hz (cetegen1993)",
+      "assumed": true
+    },
+    "T_g": {
+      "value": 423.15,
+      "unit": "K",
+      "source": "willi2016 abstract: severe training environments 150-225 C. VERIFY page",
+      "assumed": false
+    },
+    "T_crit": {
+      "value": 325.15,
+      "unit": "K",
+      "source": "bandhauer2011 Table I: FreedomCAR operation temperature range -30 to 52 C (their ref. [5] = freedomcar2003). A DOE design goal for HEV battery packs, used here as the maximum operating temperature; survival range in the same table is -46 to 66 C. VERIFY page",
+      "assumed": false
+    },
+    "T0": {
+      "value": 298.15,
+      "unit": "K",
+      "source": "ASSUMED: room-temperature start",
+      "assumed": true
+    },
+    "A_s": {
+      "value": 0.4,
+      "unit": "m^2",
+      "source": "ASSUMED: about half of the 0.85 m^2 box surface faces the fire",
+      "assumed": true
+    },
+    "C_s": {
+      "value": 6196.500000000001,
+      "unit": "J/K",
+      "source": "computed: shell area x wall x rho_Al x cp_Al (bergman2011)",
+      "assumed": false
+    },
+    "C_e": {
+      "value": 5000.0,
+      "unit": "J/K",
+      "source": "ASSUMED: ~5 kg electronics+battery at ~1000 J/(kg K); Li-ion layer c_p spans 385-1978 J/(kg K) in bandhauer2011 Table XVI",
+      "assumed": true
+    },
+    "R": {
+      "value": 0.5,
+      "unit": "K/W",
+      "source": "ASSUMED: shell-to-electronics resistance; calibration knob, unchanged (t_f_det = 12.4 min with T_crit = 52 C, inside the 5-30 min target window)",
+      "assumed": true
+    },
+    "h": {
+      "value": 15.0,
+      "unit": "W/(m^2 K)",
+      "source": "ASSUMED within bergman2011 Table 1.1 range for free convection of gases (2-25 W/(m^2 K))",
+      "assumed": true
+    },
+    "P_int": {
+      "value": 50.0,
+      "unit": "W",
+      "source": "ASSUMED: internal electronics power",
+      "assumed": true
+    },
+    "mission": {
+      "value": 1800.0,
+      "unit": "s",
+      "source": "ASSUMED: twice the 15 min Thermal Class II limit, donnelly2006 Table 12 (p. 17): Class II = 15 min, 160 C, 2 kW/m^2",
+      "assumed": true
+    }
+  },
+  "t_f_det_s": 742.2524590679909,
+  "thermal_timescales_s": [
+    705.2744595590054,
+    3660.8088737743283
+  ]
+}

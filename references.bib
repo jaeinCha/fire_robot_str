@@ -1,0 +1,118 @@
+% Sources cited in src/params.py and the paper.
+% "checked" = the cited page/table was read in the full text during implementation.
+% "VERIFY"  = the reference exists, but the specific page/table still needs checking.
+
+@article{willi2016,
+  author  = {Willi, Joseph M. and Horn, Gavin P. and Madrzykowski, Daniel},
+  title   = {Characterizing a Firefighter's Immediate Thermal Environment in Live-Fire Training Scenarios},
+  journal = {Fire Technology},
+  volume  = {52},
+  pages   = {1667--1696},
+  year    = {2016},
+  doi     = {10.1007/s10694-015-0555-1},
+  note    = {VERIFY: the table/page of the 2.4 +- 1.4 kW/m^2 exercise. Full text was not
+             reachable automatically. The abstract gives severe conditions of 150-225 C and 3-6 kW/m^2.}
+}
+
+@techreport{donnelly2006,
+  author      = {Donnelly, M. K. and Davis, W. D. and Lawson, J. R. and Selepak, M. J.},
+  title       = {Thermal Environment for Electronic Equipment Used by First Responders},
+  institution = {National Institute of Standards and Technology},
+  type        = {NIST Technical Note},
+  number      = {1474},
+  month       = jan,
+  year        = {2006},
+  note        = {checked: Table 12 (p. 17), Thermal Class II = 15 min, 160 C, 2 kW/m^2}
+}
+
+@article{bandhauer2011,
+  author  = {Bandhauer, Todd M. and Garimella, Srinivas and Fuller, Thomas F.},
+  title   = {A Critical Review of Thermal Issues in Lithium-Ion Batteries},
+  journal = {Journal of The Electrochemical Society},
+  volume  = {158},
+  number  = {3},
+  pages   = {R1--R25},
+  year    = {2011},
+  doi     = {10.1149/1.3515880},
+  note    = {checked: Table I (caption cites their ref. [5]), FreedomCAR operating range -30 to 52 C,
+             survival -46 to 66 C; capacity fades above ~50 C (Capacity/power fade section, Table II);
+             Table XVI, layer c_p 385-1978 J/(kg K). VERIFY page numbers in the PDF.}
+}
+
+@techreport{freedomcar2003,
+  author      = {{U.S. Department of Energy}},
+  title       = {{FreedomCAR} Battery Test Manual},
+  number      = {DOE/ID-11069},
+  note        = {Revision 3. Primary source of the operating-temperature goal in bandhauer2011 Table I.
+                 Identified from the Crossref copy of bandhauer2011's reference list; not read directly. VERIFY},
+  year        = {2003}
+}
+
+@book{bergman2011,
+  author    = {Bergman, Theodore L. and Lavine, Adrienne S. and Incropera, Frank P. and DeWitt, David P.},
+  title     = {Fundamentals of Heat and Mass Transfer},
+  edition   = {7th},
+  publisher = {Wiley},
+  year      = {2011},
+  note      = {VERIFY page numbers: Table 1.1 (convection h ranges), Table A.1 (aluminum properties)}
+}
+
+@article{cetegen1993,
+  author  = {Cetegen, Baki M. and Ahmed, Tarek A.},
+  title   = {Experiments on the periodic instability of buoyant plumes and pool fires},
+  journal = {Combustion and Flame},
+  volume  = {93},
+  number  = {1--2},
+  pages   = {157--184},
+  year    = {1993},
+  note    = {VERIFY the puffing-frequency correlation (f proportional to D^{-1/2}) in the full text}
+}
+
+@article{uhlenbeck1930,
+  author  = {Uhlenbeck, G. E. and Ornstein, L. S.},
+  title   = {On the Theory of the Brownian Motion},
+  journal = {Physical Review},
+  volume  = {36},
+  pages   = {823--841},
+  year    = {1930}
+}
+
+@book{kloeden1992,
+  author    = {Kloeden, Peter E. and Platen, Eckhard},
+  title     = {Numerical Solution of Stochastic Differential Equations},
+  publisher = {Springer},
+  year      = {1992}
+}
+
+@book{risken1989,
+  author    = {Risken, Hannes},
+  title     = {The Fokker--Planck Equation},
+  edition   = {2nd},
+  publisher = {Springer},
+  year      = {1989}
+}
+
+@book{gardiner2009,
+  author    = {Gardiner, Crispin W.},
+  title     = {Stochastic Methods},
+  edition   = {4th},
+  publisher = {Springer},
+  year      = {2009}
+}
+
+@book{redner2001,
+  author    = {Redner, Sidney},
+  title     = {A Guide to First-Passage Processes},
+  publisher = {Cambridge University Press},
+  year      = {2001}
+}
+
+@article{kaplan1958,
+  author  = {Kaplan, E. L. and Meier, Paul},
+  title   = {Nonparametric Estimation from Incomplete Observations},
+  journal = {Journal of the American Statistical Association},
+  volume  = {53},
+  number  = {282},
+  pages   = {457--481},
+  year    = {1958}
+}
