@@ -80,9 +80,10 @@ function sub(str, opts = {}) {
 // Paragraph-level options (bullet, indent, align) go on the first run only: pptxgenjs starts a
 // new paragraph at every run that carries them, which would split lines at each subscript.
 const PARA_KEYS = ["bullet", "indentLevel", "align", "paraSpaceBefore", "paraSpaceAfter"];
-function paras(list) {
+function paras(list, paraDefaults = {}) {
   const out = [];
-  list.forEach(([str, opts = {}], i) => {
+  list.forEach(([str, opts0 = {}], i) => {
+    const opts = { ...paraDefaults, ...opts0 };
     const runOpts = Object.fromEntries(Object.entries(opts).filter(([k]) => !PARA_KEYS.includes(k)));
     const paraOpts = Object.fromEntries(Object.entries(opts).filter(([k]) => PARA_KEYS.includes(k)));
     const r = sub(str, runOpts);
@@ -157,8 +158,7 @@ s.addText(paras([
   ["T_{crit} = 52 °C battery limit", { bullet: true }],
   ["τ_η swept 1 s – 1 h (not measured)", { bullet: true }],
   ["Linear Itô SDE → exact Gaussian solution", { bold: true, color: C.accent1 }],
-]), { x: 6.4, y: 1.45, w: 2.95, h: 3.1, fontSize: 14, color: C.text2, valign: "top",
-  paraSpaceAfter: 6, margin: 0, isTextBox: true, objectName: "parameter list" });
+], { paraSpaceAfter: 6 }), { x: 6.4, y: 1.45, w: 2.95, h: 3.1, fontSize: 14, color: C.text2, valign: "top", margin: 0, isTextBox: true, objectName: "parameter list" });
 caption(s, "Flux: Willi et al., Fire Technol. 52, 1667 (2016), Table 4 · Limit: Bandhauer et al., " +
   "J. Electrochem. Soc. 158, R1 (2011), Table I");
 s.addNotes(
@@ -174,7 +174,7 @@ s.addNotes(
 // ---- 3. validation -------------------------------------------------------
 pres.addSection({ title: "Results" });
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Results" });
-s.addText("Simulation matches the exact Gaussian solution", { placeholder: "title" });
+s.addText("Simulation matches the exact solution", { placeholder: "title" });
 s.addImage({ path: A("fig1_paths.png"), x: 0.5, y: 1.2, w: 5.5, h: 5.5 / 1.478,
   altText: "Sample paths of electronics temperature with exact mean and two-standard-deviation band",
   objectName: "figure 1" });
@@ -202,8 +202,7 @@ statCard(s, { x: 6.3, y: 1.25, w: 3.2, h: 1.3, big: "≥ ½",
 s.addText(paras([
   ["Linear model + zero-mean noise ⇒ mean T_e is exactly the deterministic curve", { bullet: true }],
   ["Spread grows with τ_η: std of t_f from 0.1 to 2.6 min", { bullet: true }],
-]), { x: 6.3, y: 2.8, w: 3.2, h: 2.0, fontSize: 14, color: C.text2, valign: "top",
-  paraSpaceAfter: 8, margin: 0, isTextBox: true, objectName: "coin flip notes" });
+], { paraSpaceAfter: 8 }), { x: 6.3, y: 2.8, w: 3.2, h: 2.0, fontSize: 14, color: C.text2, valign: "top", margin: 0, isTextBox: true, objectName: "coin flip notes" });
 s.addNotes(
   "(~60 s) These are survival curves: the probability the robot is still working at time t. " +
   "Every curve passes through one half at the deterministic failure time. That's exact, not a " +
@@ -215,7 +214,7 @@ s.addNotes(
 
 // ---- 5. risk map ---------------------------------------------------------
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Results" });
-s.addText(sub("Risk is set by τ_η relative to the robot's τ_{th}"), { placeholder: "title" });
+s.addText(sub("Risk is set by τ_η / τ_{th}"), { placeholder: "title" });
 s.addImage({ path: A("fig4_risk.png"), x: 0.5, y: 1.1, w: 3.95, h: 3.95 / 1.024,
   altText: "Heatmaps of pull-back margin and probability of failing 20 percent early over noise size and correlation time ratio",
   objectName: "figure 4" });
@@ -228,8 +227,7 @@ s.addText(paras([
   ["Flicker (τ_η ≪ τ_{th}) is averaged out", { bullet: true }],
   ["Slow drift (τ_η → τ_{th}) reaches the electronics", { bullet: true }],
   ["Same σ: harmless as flicker, costly as drift", { bullet: true }],
-]), { x: 4.9, y: 2.8, w: 4.6, h: 2.0, fontSize: 14, color: C.text2, valign: "top",
-  paraSpaceAfter: 6, margin: 0, isTextBox: true, objectName: "risk notes" });
+], { paraSpaceAfter: 6 }), { x: 4.9, y: 2.8, w: 4.6, h: 2.0, fontSize: 14, color: C.text2, valign: "top", margin: 0, isTextBox: true, objectName: "risk notes" });
 s.addNotes(
   "(~70 s) Here is the operational answer across noise size and the ratio of tau-eta to the " +
   "robot's slowest thermal time constant, 61 minutes. The top panel is the pull-back margin: how " +
@@ -275,8 +273,27 @@ s.addNotes(
   "retreat planning. Thank you.");
 
 // ---- write ---------------------------------------------------------------
+// pptxgenjs writes an <a:pPr> before every run of a multi-run paragraph (e.g. around subscripts);
+// OOXML allows one, as the paragraph's first child. Keep the first (it carries the bullet).
+async function fixParagraphProps(file) {
+  const fs = require("fs");
+  const JSZip = require("jszip");
+  const zip = await JSZip.loadAsync(fs.readFileSync(file));
+  const pPr = /<a:pPr\b(?:[^>]*\/>|[^>]*>[\s\S]*?<\/a:pPr>)/g;
+  for (const name of Object.keys(zip.files).filter((n) => /^ppt\/slides\/slide\d+\.xml$/.test(n))) {
+    const xml = await zip.file(name).async("string");
+    const fixed = xml.replace(/<a:p>([\s\S]*?)<\/a:p>/g, (para, body) => {
+      let seen = false;
+      return "<a:p>" + body.replace(pPr, (m) => (seen ? "" : ((seen = true), m))) + "</a:p>";
+    });
+    zip.file(name, fixed);
+  }
+  fs.writeFileSync(file, await zip.generateAsync({ type: "nodebuffer", compression: "DEFLATE" }));
+}
+
 (async () => {
   await pres.writeFile({ fileName: OUT });
+  await fixParagraphProps(OUT);
   if (applyTheme) await applyTheme(OUT, THEME);
   console.log("wrote", OUT);
 })();
