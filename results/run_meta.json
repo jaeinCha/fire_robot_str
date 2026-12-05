@@ -93,7 +93,7 @@
       "assumed": true
     },
     "C_s": {
-      "value": 6196.500000000001,
+      "value": 6221.7603,
       "unit": "J/K",
       "source": "computed: shell area x wall x rho_Al x cp_Al (bergman2011)",
       "assumed": false
@@ -129,9 +129,9 @@
       "assumed": true
     }
   },
-  "t_f_det_s": 742.2524590679909,
+  "t_f_det_s": 743.4074672161847,
   "thermal_timescales_s": [
-    705.2744595590054,
-    3660.8088737743283
+    707.8295493096919,
+    3662.4638340236415
   ]
 }

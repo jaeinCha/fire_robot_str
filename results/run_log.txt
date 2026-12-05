@@ -1,13 +1,13 @@
-C_s = 6196.5 J/K; thermal time constants = 11.75, 61.01 min; t_f_det = 12.37 min
-weak order of E[T_e] at 15 min: 1.000; errors (K) = [0.00685825 0.00342745 0.00068522 0.00034259]
-main run: {'n': 10000, 'frac_failed': 1.0, 'mean_min': 12.417097833333337, 'std_min': 0.6583751684120109, 'p05_min': 11.385, 'p_fail_before_det': 0.4973, 'p_fail_before_det_se': 0.004999927099468551}; neg-flux fraction 0.0435
-tau=     1s  mean=12.37  std=0.12  p05=12.17  P(early)=0.513  neg=0.0473
-tau=    10s  mean=12.38  std=0.38  p05=11.78  P(early)=0.500  neg=0.0435
-tau=    30s  mean=12.41  std=0.66  p05=11.38  P(early)=0.500  neg=0.0438
-tau=   100s  mean=12.48  std=1.15  p05=10.79  P(early)=0.500  neg=0.0441
-tau=   300s  mean=12.67  std=1.78  p05=10.29  P(early)=0.496  neg=0.0449
-tau=  1000s  mean=12.84  std=2.36  p05=9.99  P(early)=0.499  neg=0.0434
-tau=  3600s  mean=12.94  std=2.63  p05=9.92  P(early)=0.499  neg=0.0430
-P(t_f <= t_f_det) over sigma>0 grid: min 0.475, max 0.518, mean 0.499  (continuous-time bound >= 1/2; discrete detection and MC noise give +-0.02)
-neg-flux fraction over grid: max 0.1209
-done in 186 s
+C_s = 6221.8 J/K; thermal time constants = 11.80, 61.04 min; t_f_det = 12.39 min
+weak order of E[T_e] at 15 min: 1.000; errors (K) = [0.00688045 0.00343855 0.00068744 0.0003437 ]
+main run: {'n': 10000, 'frac_failed': 1.0, 'mean_min': 12.436318000000002, 'std_min': 0.6586326718775309, 'p05_min': 11.403333333333334, 'p_fail_before_det': 0.4968, 'p_fail_before_det_se': 0.004999897598951403}; neg-flux fraction 0.0435
+tau=     1s  mean=12.39  std=0.12  p05=12.19  P(early)=0.509  neg=0.0473
+tau=    10s  mean=12.40  std=0.38  p05=11.80  P(early)=0.504  neg=0.0435
+tau=    30s  mean=12.43  std=0.66  p05=11.39  P(early)=0.499  neg=0.0438
+tau=   100s  mean=12.50  std=1.14  p05=10.80  P(early)=0.500  neg=0.0438
+tau=   300s  mean=12.67  std=1.78  p05=10.31  P(early)=0.497  neg=0.0446
+tau=  1000s  mean=12.83  std=2.32  p05=10.06  P(early)=0.500  neg=0.0421
+tau=  3600s  mean=12.95  std=2.61  p05=9.96  P(early)=0.498  neg=0.0416
+P(t_f <= t_f_det) over sigma>0 grid: min 0.482, max 0.518, mean 0.499  (continuous-time bound >= 1/2; discrete detection and MC noise give +-0.02)
+neg-flux fraction over grid: max 0.1212
+done in 6498 s

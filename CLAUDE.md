@@ -67,7 +67,7 @@ Base case is a live-fire training environment. Values marked ASSUMED are placeho
 | eta(0) | drawn from N(0, sigma²) | W/m² | Stationary start for the OU process |
 | Robot body | 0.5 × 0.4 × 0.25 m aluminum box, 3 mm wall | | ASSUMED generic small ground robot |
 | A_s | 0.4 | m² | ASSUMED, about half the box surface faces the fire |
-| C_s | shell mass × c_p (about 6200) | J/K | Aluminum density 2700 kg/m³ and c_p 900 J/(kg K), textbook values. Compute in code from the geometry |
+| C_s | shell mass × c_p (about 6220) | J/K | Pure aluminum at 300 K: density 2702 kg/m³ and c_p 903 J/(kg K), Bergman et al., Fundamentals of Heat and Mass Transfer, 7th ed., Table A.1 (p. 983). Compute in code from the geometry |
 | C_e | 5000 | J/K | ASSUMED, about 5 kg of electronics and battery at about 1000 J/(kg K) |
 | R | 0.5 | K/W | ASSUMED. Calibration knob (see below) |
 | h | 15 | W/(m² K) | ASSUMED, typical order for natural/mixed convection |

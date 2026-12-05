@@ -39,12 +39,10 @@ def k2c(t_k):
 BOX_DIMS = Param((0.5, 0.4, 0.25), "m",
                  "ASSUMED: generic small ground robot, aluminum box", assumed=True)
 WALL_THICKNESS = Param(3e-3, "m", "ASSUMED: typical sheet-aluminum wall", assumed=True)
-RHO_AL = Param(2700.0, "kg/m^3",
-               "bergman2011 Table A.1 (p. 983): pure aluminum at 300 K, 2702 kg/m^3; "
-               "rounded")
-CP_AL = Param(900.0, "J/(kg K)",
-              "bergman2011 Table A.1 (p. 983): pure aluminum at 300 K, 903 J/(kg K); "
-              "rounded")
+RHO_AL = Param(2702.0, "kg/m^3",
+               "bergman2011 Table A.1 (p. 983): pure aluminum at 300 K")
+CP_AL = Param(903.0, "J/(kg K)",
+              "bergman2011 Table A.1 (p. 983): pure aluminum at 300 K")
 
 
 def shell_heat_capacity(dims=BOX_DIMS.value, wall=WALL_THICKNESS.value,
