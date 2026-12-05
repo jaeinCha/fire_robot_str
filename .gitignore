@@ -10,3 +10,4 @@ paper/*.fls
 paper/*.log
 paper/*.out
 paper/*Notes.bib
+presentation/node_modules/
