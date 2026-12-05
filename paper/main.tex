@@ -1,0 +1,247 @@
+% NERS 590 term paper: Stochastic Thermal Response of a Robot in Fire
+% Build from this folder:  latexmk -pdf main.tex
+% Figures and the table are read directly from ../figures and ../results,
+% so rerunning scripts/run_all.py updates them.
+\documentclass[aps,prl,twocolumn,superscriptaddress,nofootinbib]{revtex4-2}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../figures/}}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+\newcommand{\tdet}{t_f^{\mathrm{det}}}
+\newcommand{\tth}{\tau_{\mathrm{th}}}
+
+\begin{document}
+
+\title{Stochastic Thermal Response of a Robot in a Fire Environment}
+
+\author{Jaein Cha}
+\affiliation{Department of Robotics, University of Michigan, Ann Arbor, Michigan 48109, USA}
+
+\date{\today}
+
+\begin{abstract}
+A ground robot sent into a fire fails when its electronics overheat, and the time
+it can stay is usually estimated from a deterministic heat model under a steady
+heat load. Real fire heat flux fluctuates. We model the incident flux as an
+Ornstein--Uhlenbeck process driving a two-node thermal network of the robot, which
+gives a linear It\^o stochastic differential equation with an exact Gaussian
+solution. Monte Carlo simulations, validated against that solution, give the
+distribution of the first time the electronics reach their limit. For any noise
+level, the robot fails before the deterministic failure time with probability of
+at least one half. The spread of failure times is set by the ratio of the noise
+correlation time to the slowest thermal time constant of the robot: fast flicker
+is filtered out, while slow fluctuations require pulling the robot back up to 26\%
+earlier for 95\% confidence of survival.
+\end{abstract}
+
+\maketitle
+
+% ---------------------------------------------------------------------------
+\textit{Introduction.}---Ground robots are being considered for search, mapping, and
+sensing inside burning structures where it is too dangerous for people
+\todo{ref needed: firefighting/disaster-response robot}. A common way such robots
+fail is by overheating: the heat of the fire soaks through the body until a
+battery or electronic component passes its safe limit. How long a robot can stay
+inside is therefore a basic planning question for an operator.
+
+That question is usually answered with a deterministic heat model or a test under
+a fixed heat load, which gives one temperature curve and one ``time to failure.''
+Fire heat flux is not steady. Flames puff at about one cycle per second for
+metre-scale fires~\cite{cetegen1993}, and a firefighter moving through a training
+fire meets high-temperature episodes lasting from seconds to minutes~\cite{willi2016}.
+A single curve hides the chance that the robot fails much earlier than predicted.
+
+Here the incident flux is modeled as a random process, and we ask
+(i) how the distribution of the electronics temperature evolves during a mission,
+(ii) what the distribution of the first time it reaches its limit is,
+(iii) how the strength and correlation time of the flux noise change that risk, and
+(iv) how far the stochastic answer is from the deterministic one.
+
+% ---------------------------------------------------------------------------
+\textit{Model.}---The robot is a two-node thermal network: an outer shell at
+temperature $T_s$ absorbs heat from the fire and passes it through a thermal
+resistance $R$ to the internal electronics at $T_e$. The incident flux is a mean
+$\bar q$ plus a fluctuation $\eta(t)$:
+\begin{align}
+C_s\,dT_s &= \Big[A_s(\bar q+\eta)-\tfrac{T_s-T_e}{R}-hA_s(T_s-T_g)\Big]dt, \label{eq:shell}\\
+C_e\,dT_e &= \Big[\tfrac{T_s-T_e}{R}+P_{\mathrm{int}}\Big]dt, \label{eq:elec}\\
+d\eta &= -\frac{\eta}{\tau_\eta}\,dt+\sigma\sqrt{\frac{2}{\tau_\eta}}\,dW_t . \label{eq:ou}
+\end{align}
+Here $C_s$ and $C_e$ are heat capacities, $A_s$ is the exposed area, $h$ is a
+convection coefficient, $T_g$ is the hot-gas temperature, $P_{\mathrm{int}}$ is
+internal power, and $W_t$ is a standard Wiener process. Equation~(\ref{eq:ou}) is
+an Ornstein--Uhlenbeck (OU) process~\cite{uhlenbeck1930} with stationary standard
+deviation $\sigma$ and correlation time $\tau_\eta$, chosen over white noise
+because flux changes have memory. With $X=(T_s,T_e,\eta)^\top$,
+\begin{equation}
+dX=(MX+b)\,dt+G\,dW_t , \label{eq:sde}
+\end{equation}
+a linear It\^o SDE with additive noise, where $G$ is nonzero only in the $\eta$ row.
+
+\textit{Parameters.}---The base case is a live-fire training environment. In
+measurements on firefighters, Exercise~1 of Willi \textit{et al.} had an incident
+heat flux of $2.4\pm1.4$~kW/m$^2$ (Table~4 of Ref.~\cite{willi2016}); we take
+$\bar q=2.4$~kW/m$^2$ and $\sigma=1.4$~kW/m$^2$. Severe exposures there had gas
+temperatures of 150--200~$^\circ$C, and we take $T_g=150~^\circ$C. The failure
+threshold is $T_{\mathrm{crit}}=52~^\circ$C, the upper end of the operating range
+targeted for hybrid-vehicle lithium-ion packs (Table~I of Ref.~\cite{bandhauer2011}).
+The body is a $0.5\times0.4\times0.25$~m aluminum box with 3~mm walls, so
+$C_s=6.22$~kJ/K from aluminum properties at 300~K~\cite{bergman2011}. The remaining
+values are assumed: $A_s=0.4$~m$^2$, $C_e=5$~kJ/K, $R=0.5$~K/W,
+$h=15$~W/(m$^2$K) [within the 2--25~W/(m$^2$K) range for free convection in
+gases~\cite{bergman2011}], $P_{\mathrm{int}}=50$~W, and a start at 25~$^\circ$C with
+$\eta(0)\sim\mathcal N(0,\sigma^2)$. The mission lasts 30~min, twice the 15~min
+limit of NIST Thermal Class~II~\cite{donnelly2006}.
+
+No measured correlation time of incident heat flux is available, so $\tau_\eta$ is
+swept from 1~s to 1~h with a base value of 30~s. Pool-fire puffing,
+$f\approx1.5D^{-1/2}$~Hz for a fire of diameter $D$ in m~\cite{cetegen1993}, motivates
+the fast end, and the 3--65~s high-temperature episodes and the longest continuous
+severe exposure of 2~min 55~s reported in Ref.~\cite{willi2016} support the base
+value. The eigenvalues of the $2\times2$ thermal block of $M$ give time constants of
+11.8 and 61.0~min; the slower one, $\tth=61.0$~min, is used to form the
+dimensionless ratio $\tau_\eta/\tth$.
+
+% ---------------------------------------------------------------------------
+\textit{Methods.}---Paths of Eq.~(\ref{eq:sde}) are integrated with the
+Euler--Maruyama (EM) scheme~\cite{kloeden1992} with $\Delta t=0.1$~s and
+$N=10^4$ paths (fixed seed). The failure time is the first passage
+$t_f=\inf\{t: T_e(t)\ge T_{\mathrm{crit}}\}$~\cite{redner2001}; paths that never
+cross within the mission are censored at 30~min. Because Eq.~(\ref{eq:sde}) is
+linear with additive noise, the solution of its Fokker--Planck
+equation~\cite{risken1989,gardiner2009} is Gaussian with mean and covariance
+\begin{equation}
+\dot m=Mm+b,\qquad \dot\Sigma=M\Sigma+\Sigma M^\top+GG^\top, \label{eq:moments}
+\end{equation}
+which we integrate numerically and use as an exact reference.
+
+Four checks pass before any result is used. (1) With $\sigma=0$ the EM trajectory
+matches the ODE solution within 0.05~K, and the crossing time matches the
+deterministic value $\tdet$. (2) The Monte Carlo mean and variance of $T_e$ agree
+with Eq.~(\ref{eq:moments}) within three standard errors at 5, 15, and 25~min.
+(3) The simulated $\eta$ has zero mean and an autocorrelation $e^{-|s|/\tau_\eta}$.
+Its variance is $\sigma^2/(1-\Delta t/2\tau_\eta)$, the known EM value, which is
+5\% above $\sigma^2$ at $\tau_\eta=1$~s; this excess is at high frequency, and
+the statistics of $T_e$ change by less than 0.1\%. (4) The error in the mean of
+$T_e$ at 15~min decreases from $6.9\times10^{-3}$~K at $\Delta t=1$~s to
+$3.4\times10^{-4}$~K at 0.05~s, an observed weak order of 1.00, as expected for
+EM~\cite{kloeden1992}.
+
+% ---------------------------------------------------------------------------
+\textit{Temperature distribution.}---Figure~\ref{fig:paths} shows sample paths at
+the base parameters. With a steady flux the electronics reach 52~$^\circ$C at
+$\tdet=12.39$~min. The Monte Carlo mean coincides with the deterministic curve,
+and the spread grows with time, reaching a standard deviation of 2.1~K at $\tdet$
+and 4.1~K at 25~min. The histograms of Fig.~\ref{fig:hist} match the Gaussian
+densities of Eq.~(\ref{eq:moments}), which answers question (i).
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig1_paths.pdf}
+\caption{Electronics temperature $T_e$ at the base parameters
+($\sigma=1.4$~kW/m$^2$, $\tau_\eta=30$~s): eight sample paths (gray), the
+deterministic curve ($\sigma=0$, dashed), the exact mean (blue) with a
+$\pm2$ standard-deviation band, and $T_{\mathrm{crit}}=52~^\circ$C (dotted).}
+\label{fig:paths}
+\end{figure}
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig2_hist.pdf}
+\caption{Histograms of $T_e$ from $10^4$ paths at 5, 15, and 25~min, with the
+Gaussian density from Eq.~(\ref{eq:moments}) (black).}
+\label{fig:hist}
+\end{figure}
+
+% ---------------------------------------------------------------------------
+\textit{Failure time and the role of $\tau_\eta$.}---Figure~\ref{fig:surv} shows the
+survival curve $S(t)=P(t_f>t)$ for correlation times from 1~s to 1~h, and
+Table~\ref{tab:tf} summarizes them. All curves pass through $S\approx\tfrac12$ at
+$\tdet$. This holds exactly for $\sigma>0$: since Eq.~(\ref{eq:sde}) is linear and
+$\langle\eta\rangle=0$, the mean of $T_e$ equals the deterministic curve, so
+$T_e(\tdet)$ is Gaussian with mean $T_{\mathrm{crit}}$ and exceeds it with
+probability $\tfrac12$. Any such path has already crossed, so
+$P(t_f\le\tdet)\ge\tfrac12$. The simulations give 0.48--0.52 over all 80 noise
+settings with $\sigma>0$; the small deficit below $\tfrac12$ comes from detecting
+crossings on the time grid and from sampling error. The deterministic failure time
+is thus essentially the median of $t_f$, not a safe estimate, which answers
+question (iv).
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig3_survival.pdf}
+\caption{Survival curves $S(t)=P(t_f>t)$ at $\sigma=1.4$~kW/m$^2$ for
+$\tau_\eta$ from 1~s (light) to 1~h (dark). The dashed line marks $\tdet=12.39$~min.}
+\label{fig:surv}
+\end{figure}
+
+\begin{table}[b]
+\caption{First-passage statistics at $\sigma=1.4$~kW/m$^2$ ($N=10^4$). Mean and
+standard deviation are over paths that failed within 30~min (all but 0.4\% at
+$\tau_\eta=1$~h). $\tdet=12.39$~min.}
+\label{tab:tf}
+\footnotesize
+\input{../results/tau_sweep_table.tex}
+\end{table}
+
+The width of the distribution, in contrast, depends strongly on $\tau_\eta$
+[question (ii)]. The standard deviation of $t_f$ grows from 0.12~min at
+$\tau_\eta=1$~s to 2.6~min at 1~h, and the 5th percentile drops from 12.19 to
+9.96~min. The robot acts as a low-pass filter on the flux: for
+$\tau_\eta\ll\tth$, $\eta$ acts like white noise of intensity $2\sigma^2\tau_\eta$,
+so the variance of $T_e$ scales as $\tau_\eta$. The standard deviation of $T_e$
+at $\tdet$ is 0.38~K at 1~s and 2.06~K at 30~s, a ratio of 5.4, close to
+$\sqrt{30}=5.5$. When $\tau_\eta$ approaches $\tth$, a slow drift in the flux
+passes through to the electronics, and the standard deviation reaches 6.5~K at 1~h.
+
+\textit{Operational risk.}---Figure~\ref{fig:risk} maps two risk measures over
+$\sigma$ and $\tau_\eta/\tth$ [question (iii)]. Panel (a) gives the fractional
+pull-back margin $1-t_{f,5\%}/\tdet$: how much earlier than $\tdet$ the robot must
+leave to survive with 95\% probability. It is about 2\% or less at $\tau_\eta=1$~s and rises
+to 20\% at $\sigma=1.5$~kW/m$^2$ and 26\% at 2~kW/m$^2$ when
+$\tau_\eta\approx\tth$. Panel (b) gives the probability of failing at least 20\%
+earlier than predicted; it is at most $10^{-3}$ for $\tau_\eta/\tth\lesssim10^{-2}$
+and reaches 0.13. Both depend on $\tau_\eta/\tth$ at least as much as on $\sigma$: the same
+noise amplitude is harmless as flicker and costly as a slow drift.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig4_risk.pdf}
+\caption{Failure risk over $\sigma$ and $\tau_\eta/\tth$ ($4\times10^3$ paths per
+cell). (a) Pull-back margin $1-t_{f,5\%}/\tdet$. (b) Probability of failing before
+$0.8\,\tdet$; the 0.8 is an assumed operating margin.}
+\label{fig:risk}
+\end{figure}
+
+% ---------------------------------------------------------------------------
+\textit{Discussion.}---Several limitations bound these conclusions. The OU flux
+$\bar q+\eta$ is negative 4.4\% of the time at the base parameters, matching the
+Gaussian value $\Phi(-\bar q/\sigma)=4.3\%$, and up to 12\% at
+$\sigma=2$~kW/m$^2$; measured fluxes instead have a long upper tail, with a peak of
+11.1~kW/m$^2$ in Exercise~1~\cite{willi2016}, nearly six standard deviations above
+the mean. The value $\sigma=1.4$~kW/m$^2$ pools four repeats of that exercise, so
+it likely overstates the fluctuation within one run. The correlation time is not
+measured, and the exposures in Ref.~\cite{willi2016} last 9--15~min, so values of
+$\tau_\eta$ beyond about 15~min ($\tau_\eta/\tth\gtrsim0.25$) are hypothetical.
+The model assumes the shell absorbs all incident flux and does not radiate; a
+surface emission term proportional to $T_s^4$ would delay $\tdet$ by roughly
+1--12\% for emissivities from 0.1 to 0.9, so the present estimates are
+conservative. Several thermal parameters ($A_s$, $C_e$, $R$, $P_{\mathrm{int}}$)
+are assumed, so the absolute times are illustrative, while the scaling with
+$\tau_\eta/\tth$ does not depend on them.
+
+In summary, for a robot whose thermal response is linear, the deterministic
+failure time is essentially the median of the failure-time distribution, and the safety margin
+needed beyond it is controlled by how the correlation time of the fire flux compares
+with the slowest thermal time constant of the robot. A survival curve turns a single
+safety margin into a risk level that an operator can choose. Because
+Eq.~(\ref{eq:moments}) is cheap to evaluate, the same model could run onboard,
+updated by temperature measurements, to inform when to retreat.
+
+\begin{acknowledgments}
+The code and data are available at \url{https://github.com/jaeinCha/fire_robot_str}.
+\end{acknowledgments}
+
+\bibliography{../references}
+
+\end{document}
