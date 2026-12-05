@@ -169,7 +169,13 @@ s.addNotes(
   "kilowatts per square meter. Failure is the electronics reaching 52 degrees, the upper operating " +
   "target for lithium-ion packs. Nobody has measured tau-eta, so I sweep it from one second to an " +
   "hour. Because the system is a linear Ito SDE with additive noise, the Fokker-Planck solution is " +
-  "exactly Gaussian, which gives me an exact reference for the simulation.");
+  "exactly Gaussian, which gives me an exact reference for the simulation.\n\n" +
+  "Sources (not read aloud):\n" +
+  "Flux mean and std: Willi, Horn, Madrzykowski, \"Characterizing a Firefighter's Immediate Thermal " +
+  "Environment in Live-Fire Training Scenarios,\" Fire Technology 52, 1667 (2016), Table 4. " +
+  "DOI: 10.1007/s10694-015-0555-1\n" +
+  "52 C limit: Bandhauer, Garimella, Fuller, \"A Critical Review of Thermal Issues in Lithium-Ion " +
+  "Batteries,\" J. Electrochem. Soc. 158, R1 (2011), Table I. DOI: 10.1149/1.3515880");
 
 // ---- 3. validation -------------------------------------------------------
 pres.addSection({ title: "Results" });
